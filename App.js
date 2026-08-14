@@ -4,12 +4,32 @@ import { StyleSheet, Text, View } from "react-native";
 export default function App() {
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.headerText}>Header</Text>
+      {/* Row 1 */}
+      <View style={styles.row}>
+        <View style={[styles.box, { backgroundColor: "#ff6b6b" }]}>
+          <Text style={styles.text}>1</Text>
+        </View>
+        <View style={[styles.box, { backgroundColor: "#fcc419" }]}>
+          <Text style={styles.text}>2</Text>
+        </View>
+        <View style={[styles.box, { backgroundColor: "#51cf66" }]}>
+          <Text style={styles.text}>3</Text>
+        </View>
       </View>
-      <View style={styles.content}>
-        <Text style={styles.contentText}>Content</Text>
+
+      {/* Row 2 */}
+      <View style={styles.row}>
+        <View style={[styles.box, { backgroundColor: "#339af0" }]}>
+          <Text style={styles.text}>4</Text>
+        </View>
+        <View style={[styles.box, { backgroundColor: "#845ef7" }]}>
+          <Text style={styles.text}>5</Text>
+        </View>
+        <View style={[styles.box, { backgroundColor: "#ff922b" }]}>
+          <Text style={styles.text}>6</Text>
+        </View>
       </View>
+
       <StatusBar hidden />
     </View>
   );
@@ -17,29 +37,25 @@ export default function App() {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1, // This makes the container take up the full height of the screen
-    flexDirection: "column", // This arranges the child views (header and content) in a vertical column
-  },
-  header: {
     flex: 1,
-    backgroundColor: "#333",
+    backgroundColor: "#fff",
+    flexDirection: "column",
+    justifyContent: "center",
+  },
+  row: {
+    flex: 1,
+    flexDirection: "row",
+  },
+  box: {
+    flex: 1,
+    aspectRatio: 1, // Ensures each box is square
     justifyContent: "center",
     alignItems: "center",
+    margin: 4, // Optional spacing between grid items
   },
-  // A header bar at the top taking one-quarter of the screen height, with a dark background and white centred text reading "Header"
-  headerText: {
+  text: {
     color: "#fff",
-    fontSize: 18,
-  },
-  // A content area taking the remaining three-quarters, with a light grey background and centred text reading "Content"
-  content: {
-    flex: 3,
-    backgroundColor: "#f0f0f0",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  contentText: {
-    color: "#333",
+    fontWeight: "bold",
     fontSize: 18,
   },
 });
